@@ -1,0 +1,12 @@
+{
+  "name": "Causalities",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "postCreateCommand": "npm ci && npm run build",
+  "postStartCommand": "setsid nohup bash .devcontainer/start.sh > /tmp/causalities.log 2>&1 &",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "Causalities", "onAutoForward": "openBrowser" }
+  },
+  "containerEnv": { "ALLOW_ANY_ORIGIN": "1" },
+  "customizations": { "codespaces": { "openFiles": ["docs/11-free-hosting.md"] } }
+}

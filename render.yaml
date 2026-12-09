@@ -1,0 +1,13 @@
+# One-click Render deploy (Free plan). Note: Free services have an ephemeral disk, so campaigns are
+# wiped whenever the service restarts or sleeps (after 15 idle minutes). Fine for trying it out.
+services:
+  - type: web
+    name: causalities
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node --disable-warning=ExperimentalWarning dist/server.js --db /tmp/causalities.sqlite
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
