@@ -2,7 +2,7 @@
   "name": "Causalities",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
   "postCreateCommand": "npm ci && npm run build",
-  "postStartCommand": "setsid nohup bash .devcontainer/start.sh > /tmp/causalities.log 2>&1 &",
+  "postStartCommand": "bash .devcontainer/start-background.sh",
   "forwardPorts": [3000],
   "portsAttributes": {
     "3000": { "label": "Causalities", "onAutoForward": "openBrowser" }
